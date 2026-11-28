@@ -17,13 +17,6 @@ namespace GestionCursos.Controllers
             _cursoService = cursoService;
         }
 
-        private static List<Curso> cursos = new List<Curso>
-        {
-            new Curso{ Id = 1, Nombre = "Introducción GIT", Docente = "Celine Bravo", Activo = true},
-
-        };
-
-        //GET: http://localhost:5182/api/cursos
         //Obtener todos los cursos
         [HttpGet]
         public IActionResult Get()
@@ -31,7 +24,6 @@ namespace GestionCursos.Controllers
             return Ok(_cursoService.ObtenerCursos());
         }
 
-        //GET: http://localhost:5182/api/cursos/1
         //Obtener curso por Id
         [HttpGet("{id}")]
         public IActionResult ObtenerCursoPorId(int id)
@@ -46,45 +38,37 @@ namespace GestionCursos.Controllers
             return Ok(curso);
         }
 
-        //POST: api/cursos FALTA service
+        //Crear un nuevo curso
         [HttpPost]
         public IActionResult Post([FromBody] Curso nuevoCurso)
         {
-            nuevoCurso.Id = cursos.Count + 1;
-            cursos.Add(nuevoCurso);
-
-            return Created("", nuevoCurso);
+            var cursoNuevo = _cursoService.AgregarCurso(nuevoCurso);
+            return Created("", cursoNuevo);
         }
 
-        //PUT: api/cursos/1 FALTA service
+        //Actualizar curso
         [HttpPut("{id}")]
-        public IActionResult Put(int id, [FromBody] Curso cursoActualizado)
+        public IActionResult Put(int id, [FromBody] Curso cursoAct)
         {
-            var curso = cursos.FirstOrDefault(c => c.Id == id);
+             var cursoActualizado = _cursoService.ActualizarCurso(id, cursoAct);
 
-            if (curso == null)
+            if (cursoActualizado == null)
             {
                 return NotFound();
             }
-            curso.Nombre = cursoActualizado.Nombre;
-            curso.Docente = cursoActualizado.Docente;
-            curso.Activo = cursoActualizado.Activo;
-
-            return Ok(curso);
-
+            
+            return Ok(cursoActualizado);
         }
 
-        //DELETE: api/cursos/1 FALTA service
+        //Eliminar curso
         [HttpDelete("{id}")]
         public IActionResult Delete(int id)
         {
-            var curso = cursos.FirstOrDefault(c => c.Id == id);
-            if (curso == null)
+            var eliminado = _cursoService.EliminarCurso(id);
+            if (!eliminado)
             {
                 return NotFound();
             }
-
-            cursos.Remove(curso);
 
             return Ok(new { mensaje = "Curso eliminado correctamente" });
         }
