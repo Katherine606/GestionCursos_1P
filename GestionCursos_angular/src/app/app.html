@@ -1,0 +1,16 @@
+<div class="app-shell">
+  <app-header></app-header>
+
+  <main class="container py-4 py-md-5 flex-grow-1">
+    <div class="row g-4">
+      <div class="col-12 col-lg-4">
+        <app-course-form (cursoAgregado)="agregarCurso($event)"></app-course-form>
+      </div>
+      <div class="col-12 col-lg-8">
+        <app-course-list [cursos]="cursos"></app-course-list>
+      </div>
+    </div>
+  </main>
+
+  <app-footer></app-footer>
+</div>

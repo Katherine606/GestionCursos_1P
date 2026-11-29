@@ -1,0 +1,46 @@
+<section class="card border-0 shadow-sm">
+  <div class="card-body p-4">
+    <h2 class="h5 mb-1">Registrar curso</h2>
+    <p class="text-body-secondary small mb-4">Complete los datos del curso.</p>
+
+    <div class="mb-3">
+      <label for="nombreCurso" class="form-label">Nombre del curso</label>
+      <input
+        id="nombreCurso"
+        type="text"
+        class="form-control"
+        [(ngModel)]="nombre"
+        placeholder="Ej. Desarrollo web"
+        maxlength="100"
+      />
+    </div>
+
+    <div class="mb-3">
+      <label for="docenteCurso" class="form-label">Docente</label>
+      <input
+        id="docenteCurso"
+        type="text"
+        class="form-control"
+        [(ngModel)]="docente"
+        placeholder="Nombre del docente"
+        maxlength="100"
+      />
+    </div>
+
+    <div class="mb-4">
+      <label for="estadoCurso" class="form-label">Estado</label>
+      <select id="estadoCurso" class="form-select" [(ngModel)]="activo">
+        <option [ngValue]="true">Activo</option>
+        <option [ngValue]="false">Inactivo</option>
+      </select>
+    </div>
+
+    <p *ngIf="mensajeError" class="alert alert-danger py-2" role="alert">
+      {{ mensajeError }}
+    </p>
+
+    <button type="button" class="btn btn-primary w-100" (click)="agregarCurso()">
+      Agregar curso
+    </button>
+  </div>
+</section>
