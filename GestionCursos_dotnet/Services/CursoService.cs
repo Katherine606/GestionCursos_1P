@@ -6,9 +6,9 @@ namespace GestionCursos.Services
         //Lista Cursos
         private readonly List<Curso> cursos = new List<Curso>
         {
-            new Curso{ Id = 1, Nombre = "Programación", Docente = "Paola Bravo", Activo = true},
-            new Curso{ Id = 2, Nombre = "Diseño Móvil", Docente = "Lissette Puya", Activo = false},
-            new Curso{ Id = 3, Nombre = "Introducción GIT", Docente = "Celine Bravo", Activo = true}
+            new Curso{ Id = 1, Nombre = "Desarrollo de aplicaciones Web", Docente = "María Lopez", Activo = true},
+            new Curso{ Id = 2, Nombre = "Programación ASP.NET Core", Docente = "Carlos Ruiz", Activo = false},
+            new Curso{ Id = 3, Nombre = "Programación Orientada a Objetos", Docente = "Molina", Activo = true}
         };
 
         //Obtener todos los cursos
